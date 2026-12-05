@@ -43,7 +43,6 @@
                     obs-studio
                     splayer-next
                     tor-browser
-                    vesktop
                     wl-clipboard
                     xdg-utils
 
@@ -151,6 +150,10 @@
                 };
 
                 nix-index.enable = true;
+
+                vesktop.enable = true;
+
+                zoxide.enable = true;
             };
 
             systemd.user.startServices = "sd-switch";

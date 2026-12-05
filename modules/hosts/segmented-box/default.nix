@@ -31,12 +31,16 @@
         environment.systemPackages = with pkgs; [
             bat
             eza
-            zoxide
         ];
 
         i18n.defaultLocale = "en_US.UTF-8";
 
         networking.hostName = "segmented-box";
+
+        networking.nameservers = [
+            "45.90.28.205"
+            "45.90.30.205"
+        ];
 
         programs = {
             git.enable = true;

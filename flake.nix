@@ -14,7 +14,7 @@
 
         import-tree.url = "github:vic/import-tree";
 
-        nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+        nixpkgs.url = "github:NixOS/nixpkgs";
 
         nix-index-database = {
             url = "github:nix-community/nix-index-database";
