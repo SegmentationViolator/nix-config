@@ -12,14 +12,10 @@
         };
     };
 
-    flake.userModules.ale.home = { config, pkgs, ... }:
-        let
-            icon-theme = pkgs.papirus-icon-theme.override {
-                color = "red";
-            };
-        in
+    flake.userModules.ale.home = { config, pkgs, lib, ... }:
         {
             imports = [
+                self.homeModules.agenix
                 self.homeModules.direnv
                 self.homeModules.gh
                 self.homeModules.ghostty
@@ -38,7 +34,6 @@
                 packages = with pkgs; [
                     devenv
                     fastfetch
-                    mpv
                     nautilus
                     obs-studio
                     splayer-next
@@ -65,7 +60,9 @@
 
                 iconTheme = {
                     name = "Papirus";
-                    package = icon-theme;
+                    package = pkgs.papirus-icon-theme.override {
+                        color = "red";
+                    };
                 };
 
                 theme = {
@@ -144,6 +141,18 @@
                     };
                 };
 
+                mpv = {
+                    enable = true;
+
+                    scripts = with pkgs.mpvScripts; [
+                        modernz
+                    ];
+
+                    config = {
+                        osc = false;
+                    };
+                };
+
                 noctalia.settings.theme.templates.user.niri = {
                     input_path = ./niri.kdl;
                     output_path = "${config.xdg.configHome}/niri/config.kdl";
@@ -161,9 +170,24 @@
             xdg = {
                 enable = true;
 
-                configFile."autostart/com.stremio.service.desktop" = {
-                    force = true;
-                    text = "";
+                configFile = {
+                    "autostart/com.stremio.service.desktop" = {
+                        force = true;
+                        text = "";
+                    };
+
+                    "wakatime/wakatime.cfg".text =
+                        let
+                            vault = pkgs.writeShellScript "wakatime-vault" ''
+                                exec ${lib.getExe' pkgs.coreutils "cat"} "${config.age.secrets.wakatime.path}"
+                            '';
+                        in
+                            ''
+                                [settings]
+                                api_url = https://hackatime.hackclub.com/api/hackatime/v1
+                                api_key_vault_cmd = ${vault}
+                                heartbeat_rate_limit_seconds = 30
+                            '';
                 };
 
                 desktopEntries = {

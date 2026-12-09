@@ -48,6 +48,7 @@
 
                                 self.userModules.ale.home
 
+                                inputs.agenix.homeManagerModules.default
                                 inputs.nix-index-database.homeModules.default
                                 inputs.noctalia.homeModules.default
 
