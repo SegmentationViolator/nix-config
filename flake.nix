@@ -14,7 +14,7 @@
 
         import-tree.url = "github:vic/import-tree";
 
-        nixpkgs.url = "github:NixOS/nixpkgs";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
         nix-index-database = {
             url = "github:nix-community/nix-index-database";
