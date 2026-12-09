@@ -71,6 +71,19 @@
                 };
             };
 
+            home.file.".wakatime.cfg".text =
+                let
+                    vault = pkgs.writeShellScript "wakatime-vault" ''
+                        exec ${lib.getExe' pkgs.coreutils "cat"} "${config.age.secrets.wakatime.path}"
+                    '';
+                in
+                    ''
+                        [settings]
+                        api_url = https://hackatime.hackclub.com/api/hackatime/v1
+                        api_key_vault_cmd = ${vault}
+                        heartbeat_rate_limit_seconds = 30
+                    '';
+
             home.pointerCursor =
                 let
                     getFrom = url: hash: name: {
@@ -170,24 +183,9 @@
             xdg = {
                 enable = true;
 
-                configFile = {
-                    "autostart/com.stremio.service.desktop" = {
-                        force = true;
-                        text = "";
-                    };
-
-                    "wakatime/wakatime.cfg".text =
-                        let
-                            vault = pkgs.writeShellScript "wakatime-vault" ''
-                                exec ${lib.getExe' pkgs.coreutils "cat"} "${config.age.secrets.wakatime.path}"
-                            '';
-                        in
-                            ''
-                                [settings]
-                                api_url = https://hackatime.hackclub.com/api/hackatime/v1
-                                api_key_vault_cmd = ${vault}
-                                heartbeat_rate_limit_seconds = 30
-                            '';
+                configFile."autostart/com.stremio.service.desktop" = {
+                    force = true;
+                    text = "";
                 };
 
                 desktopEntries = {
