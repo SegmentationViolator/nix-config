@@ -12,7 +12,7 @@
         };
     };
 
-    flake.userModules.ale.home = { config, lib, pkgs, ... }:
+    flake.userModules.ale.home = { config, pkgs, ... }:
         {
             imports = [
                 self.homeModules.agenix
@@ -73,17 +73,12 @@
             };
 
             home.file.".wakatime.cfg".text =
-                let
-                    vault = pkgs.writeShellScript "wakatime-vault" ''
-                        exec ${lib.getExe' pkgs.coreutils "cat"} "${config.age.secrets.wakatime.path}"
-                    '';
-                in
-                    ''
-                        [settings]
-                        api_url = https://hackatime.hackclub.com/api/hackatime/v1
-                        api_key_vault_cmd = ${vault}
-                        heartbeat_rate_limit_seconds = 30
-                    '';
+                ''
+                    [settings]
+                    api_url = https://hackatime.hackclub.com/api/hackatime/v1
+                    api_key_vault_cmd = ${pkgs.coreutils}/bin/cat ${config.age.secrets.wakatime.path}
+                    heartbeat_rate_limit_seconds = 30
+                '';
 
             home.pointerCursor =
                 let
@@ -134,8 +129,9 @@
                     };
 
                     signing = {
+                        format = "ssh";
+                        key = "${config.home.homeDirectory}/.ssh/git";
                         signByDefault = true;
-                        key = "segmentationviolator@proton.me";
                     };
                 };
 

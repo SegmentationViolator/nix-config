@@ -42,7 +42,6 @@
 
         programs = {
             git.enable = true;
-            gnupg.agent.enable = true;
             nh.enable = true;
         };
 

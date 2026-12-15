@@ -1,9 +1,12 @@
 _: {
     flake.homeModules.agenix = { config, ... }: {
-        age.identityPaths = [
-            "${config.home.homeDirectory}/.config/agenix/identity"
-        ];
+        age = {
+            identityPaths = [
+                "${config.home.homeDirectory}/.config/agenix/identity"
+            ];
 
-        age.secrets.wakatime.file = ../../secrets/wakatime.age;
+            secretsDir = "${config.home.homeDirectory}/.secrets";
+            secrets.wakatime.file = ../../secrets/wakatime.age;
+        };
     };
 }

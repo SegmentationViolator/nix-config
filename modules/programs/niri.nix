@@ -4,16 +4,8 @@ _: {
 
         programs.niri.enable = true;
 
-        security = {
-            polkit.enable = true;
-            rtkit.enable = true;
-        };
+        security.rtkit.enable = true;
 
-        services.gnome.gnome-keyring.enable = true;
-
-        xdg.portal = {
-            enable = true;
-            xdgOpenUsePortal = true;
-        };
+        xdg.portal.xdgOpenUsePortal = true;
     };
 }
