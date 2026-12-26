@@ -247,11 +247,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797957158,
-        "narHash": "sha256-9GBBSM4Ec37tJ+FNig7IkscePwHZCjZ+xZZGhksjgKc=",
+        "lastModified": 1798318477,
+        "narHash": "sha256-OTpKARWdrYnwwnzN5d3BTB9F5qVataCoVkVsAqO+xrY=",
         "owner": "SegmentationViolator",
         "repo": "nvf-config",
-        "rev": "9eab2fe33c54d0ab14840dd012adb9004c01aa63",
+        "rev": "c65b71f17c1eecca14c6100756bb6e75809969c0",
         "type": "github"
       },
       "original": {
